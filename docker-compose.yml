@@ -1,3 +1,4 @@
+
 services:
   valkey:
     image: valkey/valkey:8.1.2
@@ -7,6 +8,12 @@ services:
     volumes:
       - valkey_data:/data
     restart: always
+
+  valkey-chaos:
+    image: valkey/valkey:8.1.2
+    container_name: valkey-chaos-server
+    ports:
+      - "6380:6379"
 
 volumes:
   valkey_data:
