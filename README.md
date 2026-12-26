@@ -262,7 +262,7 @@ Batching gave about **40% more throughput** in this setup.
 
 | Stage | Throughput (16 consumers) | What limited it |
 |---|---:|---|
-| First benchmark | ~1,600 msg/s | The benchmark producer sent one `XADD` at a time |
+| First benchmark | ~1,610 msg/s | The benchmark producer sent one `XADD` at a time |
 | Preloaded backlog, `COUNT 1` | ~6,700 msg/s | One read round trip per message |
 | Preloaded backlog, `COUNT 16` | ~9,400 msg/s | Claim and finish round trips |
 
