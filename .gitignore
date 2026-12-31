@@ -80,6 +80,10 @@ cdk.out/
 *.png
 *.bmp
 
+# Allow project documentation screenshots
+!/assets/
+!/assets/**
+
 # -- Nodejs
 node_modules/
 !.mocharc.yaml
