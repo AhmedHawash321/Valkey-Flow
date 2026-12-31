@@ -258,6 +258,12 @@ Batching gave about **40% more throughput** in this setup.
 
 **Environment:** Windows on ARM64, Valkey 8.1.2 in Docker, release build. These figures were taken before the final pending check and lease renewal changes, and real handlers will be slower.
 
+<img src="assets/count%20fn.png" width="900" alt="XREADGROUP COUNT 16 in worker.rs" />
+
+<img src="assets/result%20for%20count%20%281%29%2016%20users.png" width="700" alt="One run with COUNT 1 and 16 consumers: 6,774 msg/s" />
+
+<img src="assets/Highest%20result%20of%20count%2816%29%20for%2016%20users.png" width="700" alt="Best run with COUNT 16 and 16 consumers: 9,949 msg/s" />
+
 ### How we got there
 
 | Stage | Throughput (16 consumers) | What limited it |
@@ -267,6 +273,10 @@ Batching gave about **40% more throughput** in this setup.
 | Preloaded backlog, `COUNT 16` | ~9,400 msg/s | Claim and finish round trips |
 
 The first figure used a **different benchmark**, so the jump from 1,610 is mostly a measurement fix, not a library speed-up. Only the `COUNT 1` and `COUNT 16` rows are a like-for-like comparison.
+
+<img src="assets/first%20test%201610.jpeg" width="900" alt="First benchmark: 1,610 msg/s with 16 consumers" />
+
+<img src="assets/load_test.png" width="900" alt="First benchmark runs with 4, 1, 8 and 16 consumers" />
 
 ```bash
 # PowerShell
@@ -293,6 +303,10 @@ CONSUMERS=16 cargo bench --bench load_test
 
 The fixes for stale batched messages, ownership at commit time and reconnection were checked by **removing the fix and watching the test fail**.
 
+<img src="assets/quarantine_test.png" width="900" alt="Quarantine call sites in the source" />
+
+<img src="assets/test%20After%20changing%20err%20to%20return%20Err%28error%29%20in%20worker.rs.png" width="900" alt="Reconnect test failing when the consumer returns on a read error" />
+
 ---
 
 ## 🧪 Testing
@@ -313,6 +327,10 @@ cargo test
 | `reconnect_tests.rs` | 1 | Consumer survives a dropped connection |
 | `latency_tests.rs` | 1 | A paused server during renewal does not stall the handler |
 | `metrics_tests.rs` | 1 | Counters match what happened |
+
+<img src="assets/reconnect_test.png" width="900" alt="Reconnect test passing" />
+
+<img src="assets/latency_test.png" width="900" alt="Latency test passing" />
 
 ### Test isolation
 
